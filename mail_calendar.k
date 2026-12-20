@@ -1,6 +1,6 @@
 namespace mail_calendar;
 import std;
-import .internal.core;
+import .internal.mail_calendar_core;
 
 struct InviteSummary {
     ok:           bool = false,
@@ -37,10 +37,10 @@ fn parse_invite(ics: const u8[:]) -> InviteSummary {
             else if line == "END:VCALENDAR" { end_vcal = true; }
             else if line == "BEGIN:VEVENT" { has_ev = true; }
             else if line == "END:VEVENT" { end_ev = true; }
-            else if line.len > 7 && line[..7] == "METHOD:" { method = core::parse_method(line[7..]); }
+            else if line.len > 7 && line[..7] == "METHOD:" { method = mail_calendar_core::parse_method(line[7..]); }
             else if line.len > 4 && line[..4] == "UID:" { has_uid = true; }
-            else if line.len > 8 && line[..8] == "DTSTART:" { dtstart = core::parse_i64(line[8..]); }
-            else if line.len > 6 && line[..6] == "DTEND:" { dtend = core::parse_i64(line[6..]); }
+            else if line.len > 8 && line[..8] == "DTSTART:" { dtstart = mail_calendar_core::parse_i64(line[8..]); }
+            else if line.len > 6 && line[..6] == "DTEND:" { dtend = mail_calendar_core::parse_i64(line[6..]); }
             start = i + 1;
         }
     }
