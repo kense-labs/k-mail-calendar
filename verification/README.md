@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `14e170ce386d91cb627227610fcfb19fef753169`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `9f0c0d81ca94466b582795d81231544ec6f12831`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为RFC 5545 日程邀请（iCalendar VEVENT）解析：校验起止结构、METHOD（REQUEST/CANCEL/REPLY）、UID 及 DTSTART < DTEND。
 - [独立判据及枚举](model.k) 生成 8 个观察值，期望为真的有 3 个，为假的有 5 个。
 - 输入边界为有效日程邀请、三种方法、倒置或零时长区间、缺失 UID 与未闭合 VEVENT 组合。

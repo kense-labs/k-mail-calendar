@@ -1,6 +1,6 @@
 # k-mail-calendar
 
-K0536 · 日程邀请解析 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0536 · 日程邀请解析 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 5545 日程邀请（iCalendar VEVENT）解析：校验起止结构、METHOD（REQUEST/CANCEL/REPLY）、UID 及 DTSTART < DTEND。
 
@@ -11,7 +11,7 @@ RFC 5545 日程邀请（iCalendar VEVENT）解析：校验起止结构、METHOD�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import mail_calendar;`：
 
 ```sh
-k add kense-labs/k-mail-calendar --version "^0.1.0"
+k add kense-labs/k-mail-calendar --version "^0.1.1"
 k lock
 k audit
 ```
