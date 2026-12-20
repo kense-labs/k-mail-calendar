@@ -1,6 +1,6 @@
 package {
     name = "mail_calendar"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0536 K 日程邀请解析 (网络服务 / 邮件与消息)"

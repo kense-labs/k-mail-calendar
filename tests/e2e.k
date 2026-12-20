@@ -18,5 +18,17 @@ fn main() {
     // 03: CANCEL invite replay
     let r2 = mail_calendar::parse_invite("BEGIN:VCALENDAR\nMETHOD:CANCEL\nBEGIN:VEVENT\nUID:1\nDTSTART:10\nDTEND:20\nEND:VEVENT\nEND:VCALENDAR");
     assert(r2.ok && r2.method == 2 && r2.duration_sec == 10);
+    // diagnostic coverage
+    assert(mail_calendar::calendar_diagnostic(0) == "ok");
+    assert(mail_calendar::calendar_diagnostic(1) == "malformed_vcalendar_structure");
+    assert(mail_calendar::calendar_diagnostic(2) == "invalid_calendar_method_or_uid");
+    assert(mail_calendar::calendar_diagnostic(3) == "invalid_event_time_range");
+    assert(mail_calendar::calendar_diagnostic(99) == "unknown_calendar_error");
+    assert(mail_calendar::calendar_diagnostic(-1) == "unknown_calendar_error");
+    // edge coverage
+    let r_rep = mail_calendar::parse_invite("BEGIN:VCALENDAR\nMETHOD:REPLY\nBEGIN:VEVENT\nUID:1\nDTSTART:10\nDTEND:20\nEND:VEVENT\nEND:VCALENDAR");
+    assert(r_rep.ok && r_rep.method == 3);
+    let e_m = mail_calendar::parse_invite("BEGIN:VCALENDAR\nMETHOD:BOGUS\nBEGIN:VEVENT\nUID:1\nDTSTART:10\nDTEND:20\nEND:VEVENT\nEND:VCALENDAR");
+    assert(!e_m.ok && e_m.rc == 2);
     print("E2E OK");
 }
