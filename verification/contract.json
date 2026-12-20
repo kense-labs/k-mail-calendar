@@ -1,0 +1,8 @@
+{
+  "scope": "RFC 5545 日程邀请（iCalendar VEVENT）解析：校验起止结构、METHOD（REQUEST/CANCEL/REPLY）、UID 及 DTSTART < DTEND。",
+  "domain": "有效日程邀请、三种方法、倒置或零时长区间、缺失 UID 与未闭合 VEVENT 组合。",
+  "mutant": [
+    "dtstart >= dtend",
+    "dtstart > dtend"
+  ]
+}
