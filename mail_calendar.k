@@ -9,7 +9,7 @@ struct InviteSummary {
     duration_sec: i64  = 0,
 }
 
-fn calendar_diagnostic(rc: i64) -> const u8[:] {
+inline fn calendar_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "malformed_vcalendar_structure"; }
     if rc == 2 { return "invalid_calendar_method_or_uid"; }
@@ -17,7 +17,7 @@ fn calendar_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_calendar_error";
 }
 
-fn parse_invite(ics: const u8[:]) -> InviteSummary {
+inline fn parse_invite(ics: const u8[:]) -> InviteSummary {
     var has_vcal = false;
     var end_vcal = false;
     var has_ev = false;
@@ -32,7 +32,7 @@ fn parse_invite(ics: const u8[:]) -> InviteSummary {
         if i == ics.len || ics[i] == 10 {
             var end = i;
             if end > start && ics[end - 1] == 13 { end -= 1; }
-            let line = ics[start..end];
+            let line = mail_calendar_core::_k_sub(ics[..], start, end);
             if line == "BEGIN:VCALENDAR" { has_vcal = true; }
             else if line == "END:VCALENDAR" { end_vcal = true; }
             else if line == "BEGIN:VEVENT" { has_ev = true; }
